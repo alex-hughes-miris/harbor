@@ -1,0 +1,28 @@
+diff --git a/registry/storage/driver/s3-aws/s3.go.orig b/registry/storage/driver/s3-aws/s3.go
+index 77b821f82..d59051ed8 100644
+--- a/registry/storage/driver/s3-aws/s3.go.orig
++++ b/registry/storage/driver/s3-aws/s3.go
+@@ -405,6 +405,14 @@ func New(params DriverParameters) (*Driver, error) {
+ 	}
+ 
+ 	awsConfig := aws.NewConfig()
++	// --- DEBUG BLOCK START ---
++	fmt.Println("################################################################")
++	fmt.Println("!!! CUSTOM BUILD LOADED - DEBUGGING S3 DRIVER !!!")
++	fmt.Printf("!!! Configured Endpoint: %s\n", params.RegionEndpoint)
++	fmt.Println("!!! ForcePathStyle is currently being HARDCODED to FALSE in this build")
++	fmt.Println("################################################################")
++	// --- DEBUG BLOCK END ---
++
+ 	sess, err := session.NewSession()
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to create new session: %v", err)
+@@ -423,7 +431,7 @@ func New(params DriverParameters) (*Driver, error) {
+ 	})
+ 
+ 	if params.RegionEndpoint != "" {
+-		awsConfig.WithS3ForcePathStyle(true)
++		awsConfig.WithS3ForcePathStyle(false)
+ 		awsConfig.WithEndpoint(params.RegionEndpoint)
+ 	}
+ 

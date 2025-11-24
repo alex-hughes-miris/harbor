@@ -30,6 +30,11 @@ cur=$PWD
 TEMP=`mktemp -d ${TMPDIR-/tmp}/distribution.XXXXXX`
 git clone -b $VERSION $DISTRIBUTION_SRC $TEMP
 
+# Patch the files
+echo 'patching the registry files for s3'
+sed -i 's|vendor/github.com/distribution/distribution/v3/||g' "$(dirname "${BASH_SOURCE[0]}")/path_style.patch"
+patch -d "$TEMP" -p1 < "$(dirname "${BASH_SOURCE[0]}")/path_style.patch"
+
 cd $cur
 
 echo 'build the registry binary ...'
